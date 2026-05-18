@@ -152,24 +152,12 @@ namespace BCS_Loader
                     var rows = new List<IndicatorRow>();
                     try
                     {
-                        var profileJson = HttpGet(
-                            string.Format("http://{0}:{1}/api/profiles/active", ip, port), 5000);
-
-                        if (string.IsNullOrEmpty(profileJson) || profileJson.Trim() == "null")
-                            throw new Exception("На сервере нет активного профиля");
-
-                        var js      = new JavaScriptSerializer();
-                        var profile = js.Deserialize<object>(profileJson) as Dictionary<string, object>;
-                        if (profile == null || !profile.ContainsKey("id"))
-                            throw new Exception("Не удалось получить ID профиля");
-
-                        var profileId = Convert.ToInt32(profile["id"]);
-
                         var indJson = HttpGet(
-                            string.Format("http://{0}:{1}/api/profiles/{2}/indicators/active", ip, port, profileId), 5000);
+                            string.Format("http://{0}:{1}/api/indicators/active", ip, port), 5000);
 
+                        var js     = new JavaScriptSerializer();
                         var arrObj = js.Deserialize<object>(indJson);
-                        var arr = arrObj as IList;
+                        var arr    = arrObj as IList;
                         if (arr != null)
                         {
                             foreach (var item in arr)
