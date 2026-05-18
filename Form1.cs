@@ -1,6 +1,11 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.IO;
+using System.Net;
+using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 namespace BCS_Loader
@@ -8,6 +13,12 @@ namespace BCS_Loader
     public partial class Form1 : Form
     {
         private bool _connected = false;
+
+        private struct IndicatorRow
+        {
+            public int    Id;
+            public string Name;
+        }
 
         public Form1()
         {
@@ -18,11 +29,12 @@ namespace BCS_Loader
 
         private void InitIcons()
         {
-            btnConnect.Image = MakeConnectIcon(false);
-            btnSources.Image = MakeGearIcon();
-            btnAdd.Image = MakePlusIcon();
-            btnDelete.Image = MakeMinusIcon();
-            btnEdit.Image = MakePencilIcon();
+            btnConnect.Image    = MakeConnectIcon(false);
+            btnSources.Image    = MakeGearIcon();
+            btnAdd.Image        = MakePlusIcon();
+            btnDelete.Image     = MakeMinusIcon();
+            btnEdit.Image       = MakePencilIcon();
+            btnConnect.ToolTipText = "Подключить";
         }
 
         private static Bitmap MakeConnectIcon(bool on)
@@ -128,9 +140,86 @@ namespace BCS_Loader
 
         private void btnConnect_Click(object sender, EventArgs e)
         {
-            _connected = !_connected;
-            btnConnect.Image = MakeConnectIcon(_connected);
-            btnConnect.ToolTipText = _connected ? "Отключить" : "Подключить";
+            if (!_connected)
+            {
+                btnConnect.Enabled = false;
+                var ip   = Settings.RemoteIp;
+                var port = Settings.RemotePort;
+
+                System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+                {
+                    string error = null;
+                    var rows = new List<IndicatorRow>();
+                    try
+                    {
+                        var profileJson = HttpGet(
+                            string.Format("http://{0}:{1}/api/profiles/active", ip, port), 5000);
+
+                        if (string.IsNullOrEmpty(profileJson) || profileJson.Trim() == "null")
+                            throw new Exception("На сервере нет активного профиля");
+
+                        var js      = new JavaScriptSerializer();
+                        var profile = js.Deserialize<object>(profileJson) as Dictionary<string, object>;
+                        if (profile == null || !profile.ContainsKey("id"))
+                            throw new Exception("Не удалось получить ID профиля");
+
+                        var profileId = Convert.ToInt32(profile["id"]);
+
+                        var indJson = HttpGet(
+                            string.Format("http://{0}:{1}/api/profiles/{2}/indicators", ip, port, profileId), 5000);
+
+                        var arr = js.Deserialize<object>(indJson) as ArrayList;
+                        if (arr != null)
+                        {
+                            foreach (var item in arr)
+                            {
+                                var obj = item as Dictionary<string, object>;
+                                if (obj == null) continue;
+                                var id   = obj.ContainsKey("id") ? Convert.ToInt32(obj["id"]) : 0;
+                                var name = obj.ContainsKey("param_name") && obj["param_name"] != null
+                                    ? obj["param_name"].ToString() : "(нет параметра)";
+                                if (id > 0)
+                                    rows.Add(new IndicatorRow { Id = id, Name = name });
+                            }
+                        }
+                    }
+                    catch (Exception ex) { error = ex.Message; }
+
+                    Invoke(new Action(() =>
+                    {
+                        btnConnect.Enabled = true;
+                        if (error != null)
+                        {
+                            MessageBox.Show("Ошибка подключения:\n" + error, "BCS Loader",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
+                        _connected             = true;
+                        btnConnect.Image       = MakeConnectIcon(true);
+                        btnConnect.ToolTipText = "Отключить";
+                        grid.Rows.Clear();
+                        foreach (var r in rows)
+                            grid.Rows.Add(r.Id, r.Name, "", "");
+                    }));
+                });
+            }
+            else
+            {
+                _connected             = false;
+                btnConnect.Image       = MakeConnectIcon(false);
+                btnConnect.ToolTipText = "Подключить";
+                grid.Rows.Clear();
+            }
+        }
+
+        private static string HttpGet(string url, int timeoutMs)
+        {
+            var req = (HttpWebRequest)WebRequest.Create(url);
+            req.Timeout = timeoutMs;
+            req.Method  = "GET";
+            using (var resp = (HttpWebResponse)req.GetResponse())
+            using (var sr   = new StreamReader(resp.GetResponseStream()))
+                return sr.ReadToEnd();
         }
 
         private void btnSources_Click(object sender, EventArgs e)
