@@ -13,6 +13,7 @@ namespace BCS_Loader
         {
             InitializeComponent();
             InitIcons();
+            Settings.Load();
         }
 
         private void InitIcons()
@@ -134,8 +135,8 @@ namespace BCS_Loader
 
         private void btnSources_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Настройка источников — в разработке", "BCS Loader",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            using (var dlg = new SettingsForm())
+                dlg.ShowDialog(this);
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
