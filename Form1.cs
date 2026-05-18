@@ -165,8 +165,8 @@ namespace BCS_Loader
                                 var obj = item as Dictionary<string, object>;
                                 if (obj == null) continue;
                                 var id   = obj.ContainsKey("id") ? Convert.ToInt32(obj["id"]) : 0;
-                                var name = obj.ContainsKey("param_name") && obj["param_name"] != null
-                                    ? obj["param_name"].ToString() : "";
+                                var name = obj.ContainsKey("header_text") && obj["header_text"] != null
+                                    ? obj["header_text"].ToString() : "";
                                 if (id > 0)
                                     rows.Add(new IndicatorRow { Id = id, Name = name });
                             }

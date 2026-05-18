@@ -98,7 +98,7 @@ namespace BCS_Loader
             this.colId.Width = 60;
             // colName
             this.colName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.colName.HeaderText = "Имя параметра";
+            this.colName.HeaderText = "Заголовок";
             this.colName.Name = "colName";
             this.colName.ReadOnly = true;
             // colValue
