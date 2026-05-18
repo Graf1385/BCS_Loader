@@ -74,6 +74,7 @@ namespace BCS_Loader
             // grid
             this.grid.AllowUserToAddRows = false;
             this.grid.AllowUserToDeleteRows = false;
+            this.grid.AllowUserToResizeRows = false;
             this.grid.BackgroundColor = System.Drawing.SystemColors.Window;
             this.grid.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.grid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
