@@ -168,7 +168,8 @@ namespace BCS_Loader
                         var indJson = HttpGet(
                             string.Format("http://{0}:{1}/api/profiles/{2}/indicators", ip, port, profileId), 5000);
 
-                        var arr = js.Deserialize<object>(indJson) as ArrayList;
+                        var arrObj = js.Deserialize<object>(indJson);
+                        var arr = arrObj as IList;
                         if (arr != null)
                         {
                             foreach (var item in arr)
@@ -181,6 +182,11 @@ namespace BCS_Loader
                                 if (id > 0)
                                     rows.Add(new IndicatorRow { Id = id, Name = name });
                             }
+                        }
+                        else if (arrObj != null)
+                        {
+                            throw new Exception("Неожиданный формат ответа от сервера: "
+                                + arrObj.GetType().FullName);
                         }
                     }
                     catch (Exception ex) { error = ex.Message; }
