@@ -1,0 +1,9 @@
+C:\Project\BCS_Loader\bin\Release\BCS_Loader.exe.config
+C:\Project\BCS_Loader\bin\Release\BCS_Loader.exe
+C:\Project\BCS_Loader\bin\Release\BCS_Loader.pdb
+C:\Project\BCS_Loader\obj\x86\Release\BCS_Loader.csprojResolveAssemblyReference.cache
+C:\Project\BCS_Loader\obj\x86\Release\BCS_Loader.exe
+C:\Project\BCS_Loader\obj\x86\Release\BCS_Loader.pdb
+C:\Project\BCS_Loader\bin\Release\SQLite.Interop.dll
+C:\Project\BCS_Loader\bin\Release\System.Data.SQLite.dll
+C:\Project\BCS_Loader\bin\Release\System.Data.SQLite.xml
