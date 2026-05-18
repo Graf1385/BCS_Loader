@@ -1,1 +1,5 @@
 bin/Release/
+bin/Release/BCS_Loader.exe
+bin/Release/BCS_Loader.pdb
+obj/x86/Release/BCS_Loader.exe
+obj/x86/Release/BCS_Loader.pdb
