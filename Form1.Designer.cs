@@ -89,25 +89,31 @@ namespace BCS_Loader
             this.grid.Size = new System.Drawing.Size(800, 423);
             this.grid.TabIndex = 1;
             // colId
+            this.colId.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.colId.HeaderText = "ID";
             this.colId.Name = "colId";
             this.colId.ReadOnly = true;
-            this.colId.Width = 50;
+            this.colId.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.colId.Width = 60;
             // colName
+            this.colName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.colName.HeaderText = "Имя параметра";
             this.colName.Name = "colName";
             this.colName.ReadOnly = true;
-            this.colName.Width = 200;
             // colValue
+            this.colValue.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.colValue.HeaderText = "Текущее значение";
             this.colValue.Name = "colValue";
             this.colValue.ReadOnly = true;
+            this.colValue.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             this.colValue.Width = 150;
             // colSource
-            this.colSource.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colSource.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.colSource.HeaderText = "Источник";
             this.colSource.Name = "colSource";
             this.colSource.ReadOnly = true;
+            this.colSource.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.colSource.Width = 160;
             // Form1
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
