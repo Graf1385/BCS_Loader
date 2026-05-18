@@ -1,9 +1,8 @@
 using System;
 using System.Drawing;
-using System.IO;
-using System.Net;
 using System.Threading;
 using System.Windows.Forms;
+using BCS_Loader.Services;
 
 namespace BCS_Loader
 {
@@ -12,15 +11,15 @@ namespace BCS_Loader
         public SettingsForm()
         {
             InitializeComponent();
-            txtIp.Text        = Settings.RemoteIp;
-            numPort.Value     = Settings.RemotePort;
-            numDelay.Value    = Settings.RemoteDelay;
+            txtIp.Text     = Settings.RemoteIp;
+            numPort.Value  = Settings.RemotePort;
+            numDelay.Value = Settings.RemoteDelay;
         }
 
         private void btnTest_Click(object sender, EventArgs e)
         {
-            btnTest.Enabled   = false;
-            lblStatus.Text    = "Проверка...";
+            btnTest.Enabled     = false;
+            lblStatus.Text      = "Проверка...";
             lblStatus.ForeColor = Color.Gray;
 
             var ip   = txtIp.Text.Trim();
@@ -32,42 +31,13 @@ namespace BCS_Loader
                 Color  color;
                 try
                 {
-                    var url = string.Format("http://{0}:{1}/api/health", ip, port);
-                    var req = (HttpWebRequest)WebRequest.Create(url);
-                    req.Timeout = 4000;
-                    req.Method  = "GET";
-                    using (var resp = (HttpWebResponse)req.GetResponse())
-                    using (var sr   = new StreamReader(resp.GetResponseStream()))
-                    {
-                        var body = sr.ReadToEnd();
-                        if ((int)resp.StatusCode == 200 && body.Contains("\"ok\":true"))
-                        {
-                            var ver = "";
-                            var vi = body.IndexOf("\"version\":\"");
-                            if (vi >= 0)
-                            {
-                                var vs = vi + 11;
-                                var ve = body.IndexOf('"', vs);
-                                if (ve > vs) ver = " v" + body.Substring(vs, ve - vs);
-                            }
-                            result = "Подключено — DrillMonitorWeb" + ver;
-                            color  = Color.Green;
-                        }
-                        else
-                        {
-                            result = "Неизвестный сервер (HTTP " + (int)resp.StatusCode + ")";
-                            color  = Color.OrangeRed;
-                        }
-                    }
-                }
-                catch (WebException ex)
-                {
-                    result = "Нет связи: " + ex.Message;
-                    color  = Color.Red;
+                    var version = new DrillMonitorClient(ip, port).GetVersion();
+                    result = "Подключено — DrillMonitorWeb" + (version != null ? " v" + version : "");
+                    color  = Color.Green;
                 }
                 catch (Exception ex)
                 {
-                    result = "Ошибка: " + ex.Message;
+                    result = "Нет связи: " + ex.Message;
                     color  = Color.Red;
                 }
 
