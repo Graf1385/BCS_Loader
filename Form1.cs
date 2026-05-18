@@ -166,7 +166,7 @@ namespace BCS_Loader
                         var profileId = Convert.ToInt32(profile["id"]);
 
                         var indJson = HttpGet(
-                            string.Format("http://{0}:{1}/api/profiles/{2}/indicators", ip, port, profileId), 5000);
+                            string.Format("http://{0}:{1}/api/profiles/{2}/indicators/active", ip, port, profileId), 5000);
 
                         var arrObj = js.Deserialize<object>(indJson);
                         var arr = arrObj as IList;
