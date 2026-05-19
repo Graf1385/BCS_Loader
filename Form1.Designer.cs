@@ -25,24 +25,30 @@ namespace BCS_Loader
             ((System.ComponentModel.ISupportInitialize)(this.grid)).BeginInit();
             this.SuspendLayout();
             // toolStrip
+            this.toolStrip.AutoSize = false;
             this.toolStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
-            this.toolStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.toolStrip.Height = 56;
+            this.toolStrip.ImageScalingSize = new System.Drawing.Size(44, 44);
             this.toolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
                 this.btnConnect, this.btnSources });
             this.toolStrip.Location = new System.Drawing.Point(0, 0);
             this.toolStrip.Name = "toolStrip";
-            this.toolStrip.Size = new System.Drawing.Size(800, 27);
+            this.toolStrip.Size = new System.Drawing.Size(800, 56);
             this.toolStrip.TabIndex = 0;
             // btnConnect
+            this.btnConnect.AutoSize = false;
             this.btnConnect.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.btnConnect.Name = "btnConnect";
-            this.btnConnect.Size = new System.Drawing.Size(24, 24);
+            this.btnConnect.Padding = new System.Windows.Forms.Padding(3);
+            this.btnConnect.Size = new System.Drawing.Size(50, 50);
             this.btnConnect.ToolTipText = "Подключить";
             this.btnConnect.Click += new System.EventHandler(this.btnConnect_Click);
             // btnSources
+            this.btnSources.AutoSize = false;
             this.btnSources.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.btnSources.Name = "btnSources";
-            this.btnSources.Size = new System.Drawing.Size(24, 24);
+            this.btnSources.Padding = new System.Windows.Forms.Padding(3);
+            this.btnSources.Size = new System.Drawing.Size(50, 50);
             this.btnSources.ToolTipText = "Настройки подключения";
             this.btnSources.Click += new System.EventHandler(this.btnSources_Click);
             // grid
@@ -55,13 +61,13 @@ namespace BCS_Loader
             this.grid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
                 this.colId, this.colName, this.colValue, this.colSource });
             this.grid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grid.Location = new System.Drawing.Point(0, 27);
+            this.grid.Location = new System.Drawing.Point(0, 56);
             this.grid.MultiSelect = false;
             this.grid.Name = "grid";
             this.grid.ReadOnly = true;
             this.grid.RowHeadersVisible = false;
             this.grid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.grid.Size = new System.Drawing.Size(800, 423);
+            this.grid.Size = new System.Drawing.Size(800, 394);
             this.grid.TabIndex = 1;
             // colId
             this.colId.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
