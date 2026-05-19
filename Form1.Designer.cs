@@ -28,7 +28,7 @@ namespace BCS_Loader
             this.toolStrip.AutoSize = false;
             this.toolStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip.Height = 36;
-            this.toolStrip.ImageScalingSize = new System.Drawing.Size(24, 24);
+            this.toolStrip.ImageScalingSize = new System.Drawing.Size(30, 30);
             this.toolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
                 this.btnConnect, this.btnSources });
             this.toolStrip.Location = new System.Drawing.Point(0, 0);
@@ -40,7 +40,7 @@ namespace BCS_Loader
             this.btnConnect.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.btnConnect.Name = "btnConnect";
             this.btnConnect.Padding = new System.Windows.Forms.Padding(3);
-            this.btnConnect.Size = new System.Drawing.Size(30, 30);
+            this.btnConnect.Size = new System.Drawing.Size(40, 40);
             this.btnConnect.ToolTipText = "Подключить";
             this.btnConnect.Click += new System.EventHandler(this.btnConnect_Click);
             // btnSources
@@ -48,7 +48,7 @@ namespace BCS_Loader
             this.btnSources.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.btnSources.Name = "btnSources";
             this.btnSources.Padding = new System.Windows.Forms.Padding(3);
-            this.btnSources.Size = new System.Drawing.Size(30, 30);
+            this.btnSources.Size = new System.Drawing.Size(40, 40);
             this.btnSources.ToolTipText = "Настройки подключения";
             this.btnSources.Click += new System.EventHandler(this.btnSources_Click);
             // grid
