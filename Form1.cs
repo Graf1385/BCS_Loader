@@ -16,9 +16,6 @@ namespace BCS_Loader
             Settings.Load();
             btnConnect.Image       = Icons.Connect(false);
             btnSources.Image       = Icons.Gear();
-            btnAdd.Image           = Icons.Plus();
-            btnDelete.Image        = Icons.Minus();
-            btnEdit.Image          = Icons.Pencil();
             btnConnect.ToolTipText = "Подключить";
         }
 
@@ -76,26 +73,6 @@ namespace BCS_Loader
         {
             using (var dlg = new SettingsForm())
                 dlg.ShowDialog(this);
-        }
-
-        private void btnAdd_Click(object sender, EventArgs e)
-        {
-            MessageBox.Show("Добавить параметр — в разработке", "BCS Loader",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void btnDelete_Click(object sender, EventArgs e)
-        {
-            if (grid.SelectedRows.Count == 0) return;
-            MessageBox.Show("Удалить параметр — в разработке", "BCS Loader",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        private void btnEdit_Click(object sender, EventArgs e)
-        {
-            if (grid.SelectedRows.Count == 0) return;
-            MessageBox.Show("Редактировать параметр — в разработке", "BCS Loader",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

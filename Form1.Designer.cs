@@ -16,10 +16,6 @@ namespace BCS_Loader
             this.toolStrip = new System.Windows.Forms.ToolStrip();
             this.btnConnect = new System.Windows.Forms.ToolStripButton();
             this.btnSources = new System.Windows.Forms.ToolStripButton();
-            this.sep1 = new System.Windows.Forms.ToolStripSeparator();
-            this.btnAdd = new System.Windows.Forms.ToolStripButton();
-            this.btnDelete = new System.Windows.Forms.ToolStripButton();
-            this.btnEdit = new System.Windows.Forms.ToolStripButton();
             this.grid = new System.Windows.Forms.DataGridView();
             this.colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colName = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -32,8 +28,7 @@ namespace BCS_Loader
             this.toolStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
             this.toolStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.toolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-                this.btnConnect, this.btnSources, this.sep1,
-                this.btnAdd, this.btnDelete, this.btnEdit });
+                this.btnConnect, this.btnSources });
             this.toolStrip.Location = new System.Drawing.Point(0, 0);
             this.toolStrip.Name = "toolStrip";
             this.toolStrip.Size = new System.Drawing.Size(800, 27);
@@ -48,29 +43,8 @@ namespace BCS_Loader
             this.btnSources.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.btnSources.Name = "btnSources";
             this.btnSources.Size = new System.Drawing.Size(24, 24);
-            this.btnSources.ToolTipText = "Настройка источников";
+            this.btnSources.ToolTipText = "Настройки подключения";
             this.btnSources.Click += new System.EventHandler(this.btnSources_Click);
-            // sep1
-            this.sep1.Name = "sep1";
-            this.sep1.Size = new System.Drawing.Size(6, 27);
-            // btnAdd
-            this.btnAdd.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(24, 24);
-            this.btnAdd.ToolTipText = "Добавить параметр";
-            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-            // btnDelete
-            this.btnDelete.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(24, 24);
-            this.btnDelete.ToolTipText = "Удалить параметр";
-            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // btnEdit
-            this.btnEdit.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(24, 24);
-            this.btnEdit.ToolTipText = "Редактировать параметр";
-            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // grid
             this.grid.AllowUserToAddRows = false;
             this.grid.AllowUserToDeleteRows = false;
@@ -133,10 +107,6 @@ namespace BCS_Loader
         private System.Windows.Forms.ToolStrip toolStrip;
         private System.Windows.Forms.ToolStripButton btnConnect;
         private System.Windows.Forms.ToolStripButton btnSources;
-        private System.Windows.Forms.ToolStripSeparator sep1;
-        private System.Windows.Forms.ToolStripButton btnAdd;
-        private System.Windows.Forms.ToolStripButton btnDelete;
-        private System.Windows.Forms.ToolStripButton btnEdit;
         private System.Windows.Forms.DataGridView grid;
         private System.Windows.Forms.DataGridViewTextBoxColumn colId;
         private System.Windows.Forms.DataGridViewTextBoxColumn colName;
